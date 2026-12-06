@@ -10,6 +10,7 @@
 // What belongs to one page alone (the Secret Sats papers, the pool's addresses on each chain) is the page's own, in a
 // `<nav class="sf-x">` above the footer.
 
+import hant from '../dapp/i18n/zh-Hant.js';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -137,7 +138,7 @@ export function footHtml(label = 'tacit.finance · mainnet', id = '') {
 const token = (dapp, file) => createHash('sha256').update(readFileSync(join(dapp, file))).digest('hex').slice(0, 8);
 // A stylesheet link is a request the first paint waits for, and it queues behind the page's preloads (fonts, modules).
 // `<!-- chrome:head:begin inline -->` puts the styles in the page instead, so the first paint needs the HTML alone.
-export const headHtml = (dapp, inline = false) => `${inline ? `<style>\n${readFileSync(join(dapp, 'chrome.css'), 'utf8').trim()}\n</style>` : `<link rel="stylesheet" href="/chrome.css?cb=${token(dapp, 'chrome.css')}">`}\n<script src="/chrome.js?cb=${token(dapp, 'chrome.js')}" defer></script>`;
+export const headHtml = (dapp, inline = false) => `${inline ? `<style>\n${readFileSync(join(dapp, 'chrome.css'), 'utf8').trim()}\n</style>` : `<link rel="stylesheet" href="/chrome.css?cb=${token(dapp, 'chrome.css')}">`}\n<script src="/chrome.js?cb=${token(dapp, 'chrome.js')}" defer></script>\n<link rel="stylesheet" href="/i18n/i18n.css?cb=${token(dapp, 'i18n/i18n.css')}">\n<script type="module" src="/i18n/i18n.js?cb=${token(dapp, 'i18n/i18n.js')}"></script>`;
 
 // The pages that are a section's view by their path alone, and the view. The view's mark (<html data-sec>) and the section's head (the name, its
 // line, the tabs, the view's own line) are stamped into these, so the page is cut to the view and the head is there from the first paint:
@@ -178,5 +179,11 @@ export function chromePage(text, rel, dapp) {
     out = out.replace(BLOCK('sec'), (m, ind, begin) => block('sec', ind, begin, secHtml(dapp, sec)));
     out = out.replace(HTML, `<html lang="en" data-sec="${sec}">`);
   }
-  return out;
+  return markI18n(out);
 }
+
+// Mark static display copy without rewriting markup or transactional controls.
+export const markI18n = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<(span|p|h[1-6]|em|small|a)(\s[^<>]*?)?>([^<>]+)<\/\1>/g, (all, tag, attrs = '', text) => {
+  if (!tag || attrs.includes('data-i18n') || !Object.hasOwn(hant, text.trim())) return all;
+  return '<' + tag + attrs + ' data-i18n="' + escHtml(text.trim()) + '">' + text + '</' + tag + '>';
+});
