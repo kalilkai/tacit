@@ -21,6 +21,7 @@ import { brotliCompressSync, brotliDecompressSync, constants as zlibConst } from
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CHROME_PAGES, chromePage } from './chrome.mjs';
+import { siteI18n, markI18n } from './i18n.mjs';
 
 const HERE       = dirname(fileURLToPath(import.meta.url));
 const ROOT       = resolve(HERE, '..');                     // /Users/z/tacit
@@ -353,7 +354,7 @@ function spxPageOf(text) {
     if (text.split(a).length !== 2) throw new Error(`index.html has no single ${a}: update SPX_PAGE_SWAPS in build/build.mjs`);
     text = text.replace(a, b);
   }
-  const top = /    <div class="hero-t">\n      <h1 id="hero-h">[^\n]*<\/h1>\n      <p class="sub">[^\n]*<\/p>\n    <\/div>\n/, below = '  <section class="sx" id="how"', end = '<!-- chrome:head:end -->';
+  const top = /    <div class="hero-t">\n      <h1 id="hero-h"[^>]*>[^\n]*<\/h1>\n      <p class="sub"[^>]*>[^\n]*<\/p>\n    <\/div>\n/, below = '  <section class="sx" id="how"', end = '<!-- chrome:head:end -->';
   if (text.split(top).length !== 2 || text.split(below).length !== 2 || text.split(end).length !== 2) throw new Error('index.html should have one hero title block, one #how section and one chrome:head:end marker: update spxPageOf in build/build.mjs');
   const part = (name) => readFileSync(join(DAPP_DIR, 'spx', name), 'utf8').trimEnd();
   text = text.replace(top, () => `${part('hero.html')}\n`).replace(below, () => `${part('below.html')}\n\n${below}`)
@@ -364,7 +365,7 @@ function spxPageOf(text) {
     .replace('<head>', '<head>\n<!-- Made from /index.html by `npm run build` (build/build.mjs): edit that file (and spx/hero.html, spx/below.html, spx/spx.css), not this one. -->');
 }
 function spxPage(write) {
-  const want = spxPageOf(readFileSync(WELD_HTML, 'utf8')), got = existsSync(SPX_HTML) ? readFileSync(SPX_HTML, 'utf8') : null;
+  const want = markI18n(spxPageOf(readFileSync(WELD_HTML, 'utf8'))), got = existsSync(SPX_HTML) ? readFileSync(SPX_HTML, 'utf8') : null;
   if (got === want) return [];
   if (write) writeFileSync(SPX_HTML, want);
   return ['spx/index.html is not /index.html made for /spx/'];
@@ -685,6 +686,8 @@ async function main() {
   let cb = null;
   let brBytes = null;
   if (verifyOnly) {
+    const i18nDrift = siteI18n(DAPP_DIR, false);
+    if (i18nDrift.length) throw new Error(i18nDrift.join('\n'));
     // --verify-only must actually VERIFY the fingerprints, not just skip writing them. It used to skip both
     // updateCacheBust and updateCacheVersion entirely, so it could not tell a committed tree whose tokens
     // match its bytes from one where someone edited dapp/ and never ran the build. Nothing else catches that:
@@ -816,6 +819,7 @@ async function main() {
     }
     console.log(`• TAC's page: ${tacPage(true).length ? 'made again from index.html' : 'unchanged'}`);
     console.log(`• SPX page: ${spxPage(true).length ? 'made again from index.html' : 'unchanged'}`);
+    console.log(`• site languages: ${siteI18n(DAPP_DIR, true).length} outputs updated`);
     const swVer = updateCacheVersion(readFileSync(SW_JS), bundle, prfWallet);
     console.log(`• SW cache version: ${swVer.token}${swVer.changed ? ' (updated — will bust STATIC_CACHE)' : ' (unchanged)'}`);
     // Brotli-q11 copy for the edge-delivery route (worker handleDappBundle).
