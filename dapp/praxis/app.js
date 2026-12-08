@@ -1,3 +1,4 @@
+import { t } from '../i18n/text.js';
 // The Tacit Praxis ceremony page: the wall of contributors (each receipt's signature checked in the browser against the coordinator's key,
 // each face the zOrgz invader its address picks, as on the prover pool page), the stats, the rewards, and the command to take part.
 import { cleanName, hasName, addressOf, rewardProgress, COORDINATOR, COORDINATOR_KEY, SUCCINCT_CONTRIBUTORS, verifyReceipt, brokenLink, when, shareUrl, runCommand, waitText, platformGuess, rewardView, tac, POINTS_VIEW, faceKey, nameOf, label, isProver, isHouse, isAddress, ago, findReceipt, pageShareUrl, SUCCINCT_LINKS } from '/praxis/receipt.js?cb=9cc29222';
@@ -302,7 +303,7 @@ $('community-connect').addEventListener('click', async () => {
 });
 async function startWeb() {
   const handleRaw = $('addr').value.trim();
-  if (handleRaw && !isAddress(handleRaw) && !confirm('That does not look like a 0x address (0x and 40 letters or digits), so no TAC could be sent to it. Continue without one?')) { $('addr').focus(); return; }
+  if (handleRaw && !isAddress(handleRaw) && !confirm(t('That does not look like a 0x address (0x and 40 letters or digits), so no TAC could be sent to it. Continue without one?'))) { $('addr').focus(); return; }
   const handle = isAddress(handleRaw) ? handleRaw : '';
   const name = (cleanName($('name').value) || (handle ? '' : 'a browser')) || handle;
   const web = await import('/praxis/web.js?cb=a50d161a');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Its one inline script is pinned by sha256 in script-src by build/build.mjs. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-s70IFNd0xp4Moa/JQnlRIR52+kO/q6ma+l+CAM04fJM='; connect-src https://api.tacit.finance; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-s70IFNd0xp4Moa/JQnlRIR52+kO/q6ma+l+CAM04fJM=' 'sha256-X/ZVxB0aLY8R9O+A4EPIEwfHVgD5YYcbn2ZlV0Jsyk4='; connect-src https://api.tacit.finance; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>tacit ceremony</title>
 <meta name="description" content="The trusted setup behind the Secret Sats EVM pool, private ETH and EVM assets proved on your own device. Its proving key was made in a public ceremony, each contribution mixing in fresh randomness from a browser, and sealed by Bitcoin block 968,840.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -88,54 +88,68 @@ footer { font: 12px var(--mono); color: var(--dim); margin-top: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .dot, .track .head { animation: none; } .track .fill, .track .head { transition: none; } .recent li.new { animation: none; } }
 </style>
+<!-- i18n:begin -->
+<style>
+.i18n-picker{position:relative;flex:0 0 auto}
+.i18n-floating{position:fixed;right:12px;top:12px;z-index:1000;background:Canvas;color:CanvasText;border-radius:6px}
+.i18n-picker button{font:inherit;color:inherit;cursor:pointer;border:1px solid currentColor;border-radius:6px;background:transparent;padding:6px 9px;min-height:36px}
+.i18n-picker .i18n-toggle{font-size:19px;line-height:1;min-width:36px}
+#i18n-options{position:absolute;right:0;top:calc(100% + 8px);z-index:1000;padding:6px;min-width:130px;border:1px solid currentColor;border-radius:8px;background:Canvas;color:CanvasText;box-shadow:0 4px 16px #0003}
+#i18n-options[hidden]{display:none}
+#i18n-options button{display:block;width:100%;text-align:left;white-space:nowrap;border-color:transparent}
+#i18n-options button[aria-pressed=true]{font-weight:700;border-color:currentColor}
+.i18n-picker button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style>
+<script src="/i18n/pinned.js" integrity="sha256-X/ZVxB0aLY8R9O+A4EPIEwfHVgD5YYcbn2ZlV0Jsyk4=" defer></script>
+<!-- i18n:end -->
 </head>
 <body>
 <main>
   <div class="top">
     <a href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f4efe6"/><path d="M17.5 7L13 22.5Q13 25 18 24" fill="none" stroke="#f7931a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11L21 11" stroke="#f7931a" stroke-width="2.8" stroke-linecap="round"/></svg>tacit</a>
-    <span class="live"><span class="dot idle" id="dot"></span><span id="livelabel">ceremony closed</span></span>
+    <span class="live"><span class="dot idle" id="dot"></span><span id="livelabel" data-i18n="ceremony closed">ceremony closed</span></span>
   </div>
 
-  <h1>Trusted setup<span>.</span></h1>
-  <p class="lead">The EVM side of Secret Sats: the same private notes and the same address, for ETH and other EVM assets on Ethereum, Base and Robinhood Chain, with every transaction proved on your own device. Its proving key comes from one public ceremony: each contribution mixes in fresh randomness, and the key is sound as long as a single contributor kept theirs secret.</p>
+  <h1 data-i18n="Trusted setup">Trusted setup<span>.</span></h1>
+  <p class="lead" data-i18n="The EVM side of Secret Sats: the same private notes and the same address, for ETH and other EVM assets on Ethereum, Base and Robinhood Chain, with every transaction proved on your own device. Its proving key comes from one public ceremony: each contribution mixes in fresh randomness, and the key is sound as long as a single contributor kept theirs secret.">The EVM side of Secret Sats: the same private notes and the same address, for ETH and other EVM assets on Ethereum, Base and Robinhood Chain, with every transaction proved on your own device. Its proving key comes from one public ceremony: each contribution mixes in fresh randomness, and the key is sound as long as a single contributor kept theirs secret.</p>
 
   <div class="card">
-    <div class="big"><span class="n" id="n">·</span><span class="l" id="nlabel">contributions</span></div>
+    <div class="big"><span class="n" id="n">·</span><span class="l" id="nlabel" data-i18n="contributions">contributions</span></div>
     <p class="now" id="now" aria-live="polite">&nbsp;</p>
     <div class="track" id="track" aria-hidden="true"><div class="rail"></div><div class="fill" id="fill"></div></div>
-    <p class="note">Contributions are closed. The hash of Bitcoin block 968,840, unknown until it was mined, was mixed in as the final beacon.</p>
+    <p class="note" data-i18n="Contributions are closed. The hash of Bitcoin block 968,840, unknown until it was mined, was mixed in as the final beacon.">Contributions are closed. The hash of Bitcoin block 968,840, unknown until it was mined, was mixed in as the final beacon.</p>
     <ul class="recent" id="recent"></ul>
   </div>
 
   <section>
-    <h2>How it works</h2>
+    <h2 data-i18n="How it works">How it works</h2>
     <ol>
-      <li>Your browser fetches the circuit and setup file while you wait in line, then the current key, about 125 MB in all, and checks every earlier contribution.</li>
-      <li>It mixes in randomness that never leaves your browser, then uploads the new key. A wallet's public key, or one kept in your browser, is recorded with it.</li>
-      <li>When the ceremony closes, a Bitcoin block hash is mixed in as a public beacon. Anyone can then verify the whole transcript, and the pool's contracts deploy at addresses already published.</li>
+      <li data-i18n="Your browser fetches the circuit and setup file while you wait in line, then the current key, about 125 MB in all, and checks every earlier contribution.">Your browser fetches the circuit and setup file while you wait in line, then the current key, about 125 MB in all, and checks every earlier contribution.</li>
+      <li data-i18n="It mixes in randomness that never leaves your browser, then uploads the new key. A wallet's public key, or one kept in your browser, is recorded with it.">It mixes in randomness that never leaves your browser, then uploads the new key. A wallet's public key, or one kept in your browser, is recorded with it.</li>
+      <li data-i18n="When the ceremony closes, a Bitcoin block hash is mixed in as a public beacon. Anyone can then verify the whole transcript, and the pool's contracts deploy at addresses already published.">When the ceremony closes, a Bitcoin block hash is mixed in as a public beacon. Anyone can then verify the whole transcript, and the pool's contracts deploy at addresses already published.</li>
     </ol>
   </section>
 
   <section>
-    <h2>Where it fits</h2>
+    <h2 data-i18n="Where it fits">Where it fits</h2>
     <dl>
-      <dt>The confidential pool</dt>
-      <dd>Tacit's confidential DeFi zone: one shielded note across Bitcoin and Ethereum for private swaps, lending, liquidity and the bridge, all settled by one general-purpose prover in shared batches.</dd>
-      <dt>Special-purpose pools</dt>
-      <dd>A pool that does one thing uses a small fixed circuit, so users prove their own spends in seconds and no prover ever sees an amount. <a href="/sats/">Secret Sats</a> does private payments in sats on Bitcoin. This pool mirrors it in wei: one frozen circuit (two notes in, two out, 44,414 constraints) serves ETH and other EVM assets on Ethereum, Base and Robinhood Chain, under the same keys and the same address.</dd>
-      <dt>Together</dt>
-      <dd>They extend Tacit V1 rather than replace it. A confidential-pool note can move into this pool and back, and a standing private address takes deposits from any wallet or exchange on a chain the pool is on.</dd>
+      <dt data-i18n="The confidential pool">The confidential pool</dt>
+      <dd data-i18n="Tacit's confidential DeFi zone: one shielded note across Bitcoin and Ethereum for private swaps, lending, liquidity and the bridge, all settled by one general-purpose prover in shared batches.">Tacit's confidential DeFi zone: one shielded note across Bitcoin and Ethereum for private swaps, lending, liquidity and the bridge, all settled by one general-purpose prover in shared batches.</dd>
+      <dt data-i18n="Special-purpose pools">Special-purpose pools</dt>
+      <dd data-i18n="A pool that does one thing uses a small fixed circuit, so users prove their own spends in seconds and no prover ever sees an amount.">A pool that does one thing uses a small fixed circuit, so users prove their own spends in seconds and no prover ever sees an amount. <a href="/sats/" data-i18n="Secret Sats">Secret Sats</a> does private payments in sats on Bitcoin. This pool mirrors it in wei: one frozen circuit (two notes in, two out, 44,414 constraints) serves ETH and other EVM assets on Ethereum, Base and Robinhood Chain, under the same keys and the same address.</dd>
+      <dt data-i18n="Together">Together</dt>
+      <dd data-i18n="They extend Tacit V1 rather than replace it. A confidential-pool note can move into this pool and back, and a standing private address takes deposits from any wallet or exchange on a chain the pool is on.">They extend Tacit V1 rather than replace it. A confidential-pool note can move into this pool and back, and a standing private address takes deposits from any wallet or exchange on a chain the pool is on.</dd>
     </dl>
   </section>
 
   <nav class="links">
-    <a href="/sats/">Secret Sats</a>
-    <a href="/secret-sats/">Lite paper</a>
+    <a href="/sats/" data-i18n="Secret Sats">Secret Sats</a>
+    <a href="/secret-sats/" data-i18n="Lite paper">Lite paper</a>
     <a href="/tacit-v1.pdf">Tacit V1</a>
     <a href="/">Tacit</a>
-    <a href="https://github.com/src-company/tacit/blob/main/docs/EVM-POOL.md">Integration guide</a>
+    <a href="https://github.com/src-company/tacit/blob/main/docs/EVM-POOL.md" data-i18n="Integration guide">Integration guide</a>
   </nav>
-  <footer>Circuit b0a246d1…6ddb3 · Hermez powers of tau, 2<sup>16</sup></footer>
+  <footer data-i18n="Circuit b0a246d1…6ddb3 · Hermez powers of tau, 2">Circuit b0a246d1…6ddb3 · Hermez powers of tau, 2<sup>16</sup></footer>
 </main>
 <script>
 (() => {

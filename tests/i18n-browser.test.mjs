@@ -1,6 +1,6 @@
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const root=fileURLToPath(new URL('../', import.meta.url));
 const require=createRequire(root+'package.json');
@@ -38,6 +38,23 @@ for(const width of [1280,390,320]){
   console.log('PASS',path,width,'EN/Hant/Hans, persistence, visible globe');
  }
 }
+await page.setViewportSize({width:1280,height:900});
+const allPages=readdirSync(root+'dapp',{recursive:true}).map(p=>p.replaceAll('\\','/')).filter(p=>p.endsWith('.html')&&!p.startsWith('admin/'));
+const failures=[];let checked=0;
+for(const rel of allPages){
+ const html=readFileSync(root+'dapp/'+rel,'utf8');
+ if(!/<html\b/i.test(html)||/http-equiv=["']refresh["']/i.test(html))continue;
+ try{
+  await page.goto('https://tacit.test/'+rel,{waitUntil:'domcontentloaded'});
+  await page.locator('.i18n-toggle').waitFor({timeout:5000});
+  await page.locator('.i18n-toggle').click();
+  await page.locator('[data-language="zh-Hant"]').click();
+  assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
+  checked++;
+ }catch(error){failures.push(rel+': '+error.message.split('\n')[0]);}
+}
+console.log('All-page locale/CSP smoke:',checked,'passed;',failures.length,'failed');
+assert.deepEqual(failures,[]);
 assert.deepEqual(errors,[]);
 await browser.close();
 

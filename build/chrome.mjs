@@ -10,7 +10,8 @@
 // What belongs to one page alone (the Secret Sats papers, the pool's addresses on each chain) is the page's own, in a
 // `<nav class="sf-x">` above the footer.
 
-import hant from '../dapp/i18n/zh-Hant.js';
+import { markI18n } from './i18n.mjs';
+export { markI18n } from './i18n.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -181,9 +182,3 @@ export function chromePage(text, rel, dapp) {
   }
   return markI18n(out);
 }
-
-// Mark static display copy without rewriting markup or transactional controls.
-export const markI18n = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<(span|p|h[1-6]|em|small|a)(\s[^<>]*?)?>([^<>]+)<\/\1>/g, (all, tag, attrs = '', text) => {
-  if (!tag || attrs.includes('data-i18n') || !Object.hasOwn(hant, text.trim())) return all;
-  return '<' + tag + attrs + ' data-i18n="' + escHtml(text.trim()) + '">' + text + '</' + tag + '>';
-});

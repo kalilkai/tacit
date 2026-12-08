@@ -9,6 +9,20 @@
 <title>tacit</title>
 <script src="/weld/to-front.js"></script>
 <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+<!-- i18n:begin -->
+<style>
+.i18n-picker{position:relative;flex:0 0 auto}
+.i18n-floating{position:fixed;right:12px;top:12px;z-index:1000;background:Canvas;color:CanvasText;border-radius:6px}
+.i18n-picker button{font:inherit;color:inherit;cursor:pointer;border:1px solid currentColor;border-radius:6px;background:transparent;padding:6px 9px;min-height:36px}
+.i18n-picker .i18n-toggle{font-size:19px;line-height:1;min-width:36px}
+#i18n-options{position:absolute;right:0;top:calc(100% + 8px);z-index:1000;padding:6px;min-width:130px;border:1px solid currentColor;border-radius:8px;background:Canvas;color:CanvasText;box-shadow:0 4px 16px #0003}
+#i18n-options[hidden]{display:none}
+#i18n-options button{display:block;width:100%;text-align:left;white-space:nowrap;border-color:transparent}
+#i18n-options button[aria-pressed=true]{font-weight:700;border-color:currentColor}
+.i18n-picker button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style>
+<script type="module" src="/i18n/i18n.js?cb=455475c5"></script>
+<!-- i18n:end -->
 </head>
 <body><p><a href="/">tacit.finance</a></p></body>
 </html>

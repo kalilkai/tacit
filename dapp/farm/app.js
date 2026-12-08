@@ -1,3 +1,4 @@
+import { t } from '../i18n/text.js';
 // tacit.finance/farm: the farms that pay TAC now, a tile each, and the one picked opened in place with an amount of ETH and one press.
 // The TAC/ETH farm is the Precision farm's own form (trade/farm.js, as /trade/tac/ and /rewards/ mount it): one transaction from the
 // wallet. A private farm is this page's form over farm/zap.js: the share is proved, one transaction puts the ETH in and makes the share
@@ -274,7 +275,7 @@ function paintTiles() {
     $('.kind', a).textContent = dry ? 'Between reward periods' : f.kind === 'public' ? 'Public pool' : `Private pool${size ? ` · ${size}` : ''}`;
     $('.kind', a).title = size && !dry ? 'What the pool holds, in dollars: its APR is shared by everyone in it, so a small pool pays a small deposit a lot and a large one little.' : '';
     $('.sel', a).textContent = f.yours ? 'Manage' : 'Select';
-    $('.day', a).textContent = f.live && f.perDay ? `${tacTxt(f.perDay)} TAC a day` : '';
+    $('.day', a).textContent = f.live && f.perDay ? t('{n} TAC a day', { n: tacTxt(f.perDay) }) : '';
     flag(a, 'tag', f.id === pick ? 'Chef’s pick · most TAC for 0.1 ETH' : '', 'The most TAC over a week for 0.1 ETH, once the way in is paid');
     flag(a, 'yours', f.yours ? 'Yours' : '');
     const dear = f.cost != null && f.cost >= 5;

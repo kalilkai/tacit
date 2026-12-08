@@ -3,13 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'sha256-X/ZVxB0aLY8R9O+A4EPIEwfHVgD5YYcbn2ZlV0Jsyk4='; default-src 'none'; base-uri 'none'; form-action 'none'">
 <meta http-equiv="refresh" content="0; url=/shop/">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://tacit.finance/shop/">
 <title>tacit shop</title>
+<!-- i18n:begin -->
+<style>
+.i18n-picker{position:relative;flex:0 0 auto}
+.i18n-floating{position:fixed;right:12px;top:12px;z-index:1000;background:Canvas;color:CanvasText;border-radius:6px}
+.i18n-picker button{font:inherit;color:inherit;cursor:pointer;border:1px solid currentColor;border-radius:6px;background:transparent;padding:6px 9px;min-height:36px}
+.i18n-picker .i18n-toggle{font-size:19px;line-height:1;min-width:36px}
+#i18n-options{position:absolute;right:0;top:calc(100% + 8px);z-index:1000;padding:6px;min-width:130px;border:1px solid currentColor;border-radius:8px;background:Canvas;color:CanvasText;box-shadow:0 4px 16px #0003}
+#i18n-options[hidden]{display:none}
+#i18n-options button{display:block;width:100%;text-align:left;white-space:nowrap;border-color:transparent}
+#i18n-options button[aria-pressed=true]{font-weight:700;border-color:currentColor}
+.i18n-picker button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style>
+<script src="/i18n/pinned.js" integrity="sha256-X/ZVxB0aLY8R9O+A4EPIEwfHVgD5YYcbn2ZlV0Jsyk4=" defer></script>
+<!-- i18n:end -->
 </head>
 <body>
-<p>This page is now <a href="/shop/">the shop</a>.</p>
+<p data-i18n="This page is now">This page is now <a href="/shop/" data-i18n="the shop">the shop</a>.</p>
 </body>
 </html>
